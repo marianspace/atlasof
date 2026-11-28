@@ -1,11 +1,3 @@
-
-/* ==================================================
-   PROYECTO X — TEMA GLOBAL ÚNICO
-   Una sola identidad visual para modo claro y oscuro
-   ================================================== */
-
-/* 1. PALETA GLOBAL */
-
 :root,
 :root.theme-light,
 :root.theme-dark,
@@ -125,11 +117,11 @@ nav.filetree-sidebar a:hover {
   color: #204F42 !important;
 }
 
-/* 6. BOTONES DE NAVEGACIÓN */
+/* === BOTONES DE ENLACES (> [!link]) === */
 
 .callout[data-callout="link"] {
-  background-color: #204F42 !important;
-  border: 1px solid #204F42 !important;
+  background-color: #173F40 !important;
+  border: 1px solid #173F40 !important;
   border-radius: 12px !important;
   padding: 0 !important;
   margin-bottom: 12px !important;
@@ -137,6 +129,7 @@ nav.filetree-sidebar a:hover {
   cursor: pointer !important;
 }
 
+/* Ocultar el ícono, pero conservar el contenido */
 .callout[data-callout="link"] .callout-icon {
   display: none !important;
 }
@@ -146,6 +139,7 @@ nav.filetree-sidebar a:hover {
   padding: 0 !important;
 }
 
+/* Estilo del enlace */
 .callout[data-callout="link"] .callout-content a {
   display: block !important;
   width: 100% !important;
@@ -158,14 +152,9 @@ nav.filetree-sidebar a:hover {
   letter-spacing: 0.3px !important;
 }
 
+/* Efecto al pasar el mouse */
 .callout[data-callout="link"]:hover {
-  background-color: #52766E !important;
-  border-color: #52766E !important;
+  background-color: #204f42 !important;
+  border-color: #204f42 !important;
   transform: translateY(-2px);
-}
-
-/* 7. OCULTAR TÍTULO AUTOMÁTICO EN LA PORTADA */
-
-body.home .header h1 {
-  display: none !important;
 }
