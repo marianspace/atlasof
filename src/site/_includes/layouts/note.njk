@@ -72,7 +72,7 @@ permalink: "notes/{{ page.fileSlug | slugify }}/"
       {%include "components/sidebar.njk"%}
     {% endif %}
     {% include "components/floatingActions.njk" %}
-
+    {% include "components/footer.njk" %}
     {% include "components/references.njk" %}
     {% set slotName = "common.footer" %}{% include "components/pluginSlot.njk" %}
     {% set slotName = "notes.footer" %}{% include "components/pluginSlot.njk" %}
