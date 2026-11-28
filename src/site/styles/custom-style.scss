@@ -1,21 +1,84 @@
-/* Integrar el menú lateral original a tu paleta sin romper su estructura */
+
+/* ==================================================
+   PROYECTO X — TEMA GLOBAL ÚNICO
+   Una sola identidad visual para modo claro y oscuro
+   ================================================== */
+
+/* 1. PALETA GLOBAL */
+
+:root,
+:root.theme-light,
+:root.theme-dark,
+body,
+body.theme-light,
+body.theme-dark {
+
+  color-scheme: light !important;
+
+  /* Fondos */
+  --background-primary: #F5F2E9 !important;
+  --background-primary-alt: #E5E1D5 !important;
+  --background-secondary: #E5E1D5 !important;
+  --background-secondary-alt: #DDD7C7 !important;
+
+  /* Bordes y superficies */
+  --background-modifier-border: #B5A98D !important;
+  --background-modifier-hover: rgba(32, 79, 66, 0.10) !important;
+  --background-modifier-active-hover: rgba(32, 79, 66, 0.15) !important;
+  --background-modifier-box-shadow: rgba(48, 54, 51, 0.08) !important;
+
+  /* Textos */
+  --text-normal: #303633 !important;
+  --text-muted: #546A66 !important;
+  --text-faint: #78918A !important;
+
+  /* Acentos y enlaces */
+  --text-accent: #204F42 !important;
+  --text-accent-hover: #52766E !important;
+  --interactive-accent: #204F42 !important;
+  --interactive-accent-hover: #52766E !important;
+  --link-color: #204F42 !important;
+  --link-color-hover: #52766E !important;
+  --link-external-color: #204F42 !important;
+
+  /* Encabezados */
+  --h1-color: #204F42 !important;
+  --h2-color: #204F42 !important;
+  --h3-color: #204F42 !important;
+  --h4-color: #546A66 !important;
+
+  /* Otros elementos */
+  --code-background: #E5E1D5 !important;
+  --code-normal: #204F42 !important;
+  --blockquote-border-color: #B5A98D !important;
+}
+
+/* 2. FONDO Y TEXTO GENERAL */
+
+html,
+body {
+  background-color: #F5F2E9 !important;
+  color: #303633 !important;
+  color-scheme: light !important;
+}
+
+/* 3. BARRA LATERAL */
+
 nav.filetree-sidebar,
 .navbar {
-  background-color: #204f42 !important; 
-  border-color: #204f42 !important;     
+  background-color: #204F42 !important;
+  border-color: #B5A98D !important;
 }
-/* === BARRA LATERAL MÁS ANGOSTA EN ESCRITORIO === */
+
 nav.filetree-sidebar {
   width: 190px !important;
   min-width: 190px !important;
   max-width: 190px !important;
   padding: 16px 10px !important;
-  background-color: #204f42 !important; 
-  border-right: 1px solid #204f42 !important; 
-  overflow-x: hidden !important; /* Evita que el contenido interno la ensanche */
+  border-right: 1px solid #B5A98D !important;
+  overflow-x: hidden !important;
 }
 
-/* Asegurar que lo de adentro respete ese ancho */
 nav.filetree-sidebar .filetree-wrapper,
 nav.filetree-sidebar .search-button {
   width: 100% !important;
@@ -23,20 +86,50 @@ nav.filetree-sidebar .search-button {
   box-sizing: border-box !important;
 }
 
-/* Integrar también la barra superior en celular */
 .navbar {
-  background-color: #204f42 !important;
-  border-bottom: 1px solid #204f42 !important;
+  border-bottom: 1px solid #B5A98D !important;
 }
+
 body {
   grid-template-columns: 190px 1fr !important;
 }
 
-/* === BOTONES DE ENLACES (> [!link]) === */
+/* 4. TÍTULOS Y ENLACES DE LA BARRA LATERAL */
+
+nav.filetree-sidebar,
+nav.filetree-sidebar a,
+nav.filetree-sidebar .tree-item-self {
+  color: #F5F2E9 !important;
+}
+
+nav.filetree-sidebar a:hover {
+  color: #B5A98D !important;
+}
+
+/* 5. ACORDEÓN DE PRESENTACIÓN */
+
+.callout[data-callout="info"] {
+  background-color: #E5E1D5 !important;
+  border: 1px solid #B5A98D !important;
+  border-radius: 12px !important;
+  padding: 12px 16px !important;
+  margin-bottom: 1.5rem !important;
+}
+
+.callout[data-callout="info"] .callout-icon {
+  display: none !important;
+}
+
+.callout[data-callout="info"] .callout-title,
+.callout[data-callout="info"] .callout-content {
+  color: #204F42 !important;
+}
+
+/* 6. BOTONES DE NAVEGACIÓN */
 
 .callout[data-callout="link"] {
-  background-color: #173F40 !important;
-  border: 1px solid #173F40 !important;
+  background-color: #204F42 !important;
+  border: 1px solid #204F42 !important;
   border-radius: 12px !important;
   padding: 0 !important;
   margin-bottom: 12px !important;
@@ -44,7 +137,6 @@ body {
   cursor: pointer !important;
 }
 
-/* Ocultar el ícono, pero conservar el contenido */
 .callout[data-callout="link"] .callout-icon {
   display: none !important;
 }
@@ -54,7 +146,6 @@ body {
   padding: 0 !important;
 }
 
-/* Estilo del enlace */
 .callout[data-callout="link"] .callout-content a {
   display: block !important;
   width: 100% !important;
@@ -67,9 +158,14 @@ body {
   letter-spacing: 0.3px !important;
 }
 
-/* Efecto al pasar el mouse */
 .callout[data-callout="link"]:hover {
-  background-color: #204f42 !important;
-  border-color: #204f42 !important;
+  background-color: #52766E !important;
+  border-color: #52766E !important;
   transform: translateY(-2px);
+}
+
+/* 7. OCULTAR TÍTULO AUTOMÁTICO EN LA PORTADA */
+
+body.home .header h1 {
+  display: none !important;
 }
