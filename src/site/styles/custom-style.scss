@@ -117,6 +117,13 @@ body {
   transform: translateY(-2px);
 }
 
+/*Footer*/
+.site-footer {
+  margin-left: 190px;
+  width: calc(100% - 190px);
+  box-sizing: border-box;
+}
+
 /* Ocultar ícono del acordeón Proyecto X */
 .callout[data-callout="info"] .callout-icon {
   display: none !important;
