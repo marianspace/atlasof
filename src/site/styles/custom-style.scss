@@ -119,12 +119,13 @@ body {
 
 /*Footer*/
 .site-footer {
-  margin-left: 400px;
-  width: calc(100% - 200px);
+  margin-left: 190px;
+  width: calc(100% - 190px);
   box-sizing: border-box;
   border-top: 1px solid #204F42;
-  padding-top: 20px;
+  padding: 20px 0 0 10px;
 }
+
 /* Ocultar ícono del acordeón Proyecto X */
 .callout[data-callout="info"] .callout-icon {
   display: none !important;
