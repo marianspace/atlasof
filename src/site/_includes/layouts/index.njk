@@ -68,7 +68,7 @@
       {%include "components/sidebar.njk" %}
     {%endif%}
     {% include "components/floatingActions.njk" %}
-
+    {% include "components/footer.njk" %}
     {% set slotName = "common.footer" %}{% include "components/pluginSlot.njk" %}
     {% set slotName = "index.footer" %}{% include "components/pluginSlot.njk" %}
     {% for imp in dynamics.common.footer %}
